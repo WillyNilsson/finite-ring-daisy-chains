@@ -1,0 +1,4 @@
+ℹ [589/590] Built Lift (2.5s)
+info: Lift.lean:162:0: 'DaisyLift.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lift.lean:163:0: 'DaisyLift.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (590 jobs).

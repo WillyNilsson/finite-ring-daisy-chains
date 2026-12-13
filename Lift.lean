@@ -1,4 +1,14 @@
-import DaisyChains
+import Mathlib.Logic.Equiv.Fin.Basic
+import Mathlib.Algebra.Group.Hom.Basic
+import Mathlib.Algebra.Group.Prod
+
+namespace Sun
+
+/-- The wrapped successor, copied from the credited modular construction. -/
+def next {r : ℕ} (i : Fin r) : Fin r :=
+  ⟨if i.val+1 < r then i.val+1 else 0, by split <;> omega⟩
+
+end Sun
 /-!
 Both transport statements of the finite-ring paper. A table here is given
 by equivalences and its exact edge equations. The finite witnesses in
@@ -29,7 +39,7 @@ private theorem pack_next_wrap {s r : ℕ} (j : Fin s) (i : Fin r) (hi : ¬ i.va
   have hi' : i.val+1=r := by omega
   change (if i.val+r*j.val+1 < s*r then i.val+r*j.val+1 else 0) =
     (if i.val+1 < r then i.val+1 else 0)+r*(if j.val+1 < s then j.val+1 else 0)
-  rw [if_neg hi, zero_add, Nat.mul_comm s r]
+  rw [if_neg hi, Nat.zero_add, Nat.mul_comm s r]
   have form : i.val+r*j.val+1 = r*(j.val+1) := by rw [Nat.mul_add,Nat.mul_one]; omega
   rw [form]
   by_cases H : j.val+1 < s

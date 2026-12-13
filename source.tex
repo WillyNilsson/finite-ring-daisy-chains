@@ -24,7 +24,7 @@
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{.23em}
 \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
-\date{12 December 2026 \quad $\cdot$ \quad Private draft 1.0}
+\date{13 December 2026 \quad $\cdot$ \quad Manuscript 1.1}
 
 \title{Daisy chains in finite rings with a product of fields as semisimple quotient}
 \begin{document}
@@ -51,7 +51,7 @@ Preece introduced daisy chains for modular units \cite{preece}. His forward sign
 The units map onto the nonzero elements of each residue field, and onto any product of those sets, by the finite local decomposition. In a field of order two any difference of two units is zero. In a field of order three each admissible step must change sign. With two such coordinates their ratio would be constant throughout the cycle, whereas both ratios occur.
 
 \paragraph{Method and contributions.}
-Willy Nilsson directed the project. ChatGPT/Codex developed the construction, found the tables, wrote the paper and ran the checks. The Lean files certify explicit list permutations and the abstract lifting operations separately. The ring-theoretic reduction is a written proof. The separate public Lean proof of the modular case does not imply Theorem~\ref{ring}. No human proof verification by Nilsson, referee assessment or priority determination is claimed.
+Willy Nilsson directed the project. ChatGPT/Codex developed the construction, found the tables, wrote the paper and ran the checks. The dependency-free \texttt{TablesProof} project certifies the fourteen explicit list permutations. The separate \texttt{LiftProof} project certifies the abstract product and quotient lifting operations, using equivalences and exact edge equations. Their connection to the printed lists and the selection of composition factors is part of the written proof. The ring-theoretic reduction is a written proof. The separate public Lean proof of the modular case does not imply Theorem~\ref{ring}. No human proof verification by Nilsson, referee assessment or priority determination is claimed.
 
 \section{Lifting a cycle}
 A table of height $r$ on $S$ consists of $r$ rows $A_0,\dots,A_{r-1}$, each a permutation of $S$. Write $A^+$ for a left cyclic shift by one place. Require that every row in

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "leanchecker",
+    "--fresh",
+    "-v",
+    "Lift"
+  ],
+  "exit_code": 0,
+  "seconds": 106.649,
+  "peak_child_rss_kb": 1384856,
+  "scope": "Lift and all transitive imports; not the general ring classification"
+}
