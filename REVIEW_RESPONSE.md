@@ -1,3 +1,27 @@
+# Manuscript 1.4 response to public certXiv version-3 review
+
+The phrase “any consecutive group of layers” described only the inverse-image
+property and was too broad as a statement of applicability of the lifting
+lemma. Section 4 now explicitly requires a kernel table at the current chain
+height. The proof already selects blocks with these tables. The abstract now
+includes the possible exceptional layer in the starting factor, and the
+`F_4[t]/(t^2)` example identifies its two-layer initial unit set.
+
+The conclusion and the formal scope are unchanged. Twenty proof/build/check
+inputs are byte-identical to public manuscript 1.3 at `aa048d2e813575f0596d8b31d4cd228275e76856`.
+The recorded earlier fresh venue replay remains evidence for those inputs;
+this prose revision does not claim another Lean or finite-program run.
+The rebuilt PDF, input identity and source hashes have a new versioned record.
+The submission revision note explicitly distinguishes this manuscript 1.4 /
+certXiv v4 from the inherited initial manuscript-1.1 publication metadata.
+
+The general classification, list-to-Rows conversion, arbitrary-height
+extension and selection of composition factors remain written mathematics.
+This response is by the submitting AI-assisted project, not an independent
+human mathematical review.
+
+## Earlier revision response
+
 # Response to the public version-two review
 
 Manuscript 1.3 responds to the public review of

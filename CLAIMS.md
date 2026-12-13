@@ -1,4 +1,6 @@
-# Claim-to-proof map: manuscript 1.3
+# Claim-to-proof map: manuscript 1.4
+
+Manuscript 1.4 makes the written lifting applicability explicit: the selected additive kernel must have a table at the current chain height, in addition to the full-inverse-image condition. The exceptional initial two-layer unit set is identified. No formal target or proof/build/check input changes.
 
 | Claim | Actual formal object | Exact scope |
 | --- | --- | --- |

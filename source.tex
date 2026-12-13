@@ -24,13 +24,13 @@
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{.23em}
 \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
-\date{13 December 2026 \quad $\cdot$ \quad Manuscript 1.3}
+\date{13 December 2026 \quad $\cdot$ \quad Manuscript 1.4}
 
 \title{Daisy chains in finite rings with a product of fields as semisimple quotient}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $R$ be a nonzero finite commutative ring with identity. Its units can be arranged in a circle so that the successive differences list the units once each if and only if $R$ has no residue field of order two and at most one maximal ideal of index three. The proof constructs a chain on an initial product of residue fields and lifts it through additive layers. For radicals of even order, we group small composition factors into pairs. At most one remaining layer is incorporated in the initial ring. Fourteen finite lists complete the proof. The classification extends to associative rings with a nilpotent ideal whose quotient is a product of fields.
+Let $R$ be a nonzero finite commutative ring with identity. Its units can be arranged in a circle so that the successive differences list the units once each if and only if $R$ has no residue field of order two and at most one maximal ideal of index three. The construction starts with residue-field unit sets, with at most one exceptional even-characteristic layer already absorbed into an initial factor. It then lifts through selected additive blocks whose kernels admit tables at the current chain height. Small composition factors of even order are paired. Fourteen finite lists complete the proof. The classification extends to associative rings with a nilpotent ideal whose quotient is a product of fields.
 \end{abstract}
 
 \section{A classification}
@@ -124,7 +124,7 @@ We use the standard decomposition of a finite commutative ring into finite local
 \[
  L=I_0\supset I_1=\mathfrak m\supset I_2\supset\cdots\supset I_{\ell+1}=0 .
 \]
-Each simple quotient is isomorphic to $k$, since a nonzero vector generates it and its annihilator is maximal. The factor has $\ell$ layers above its residue field. In lifting from $L/I_i$ to $L/I_{i+1}$ for $i\ge1$, the units upstairs are precisely the full inverse image of the units downstairs. Thus Lemma~\ref{lift} applies to any consecutive group of layers. More explicitly, let $\rho:R\to R/J$ be the residue map for the full product, with $J$ its radical, and let $U=(R/J)^\times$. At an intermediate additive subgroup $H\subseteq J$, retain exactly
+Each simple quotient is isomorphic to $k$, since a nonzero vector generates it and its annihilator is maximal. The factor has $\ell$ layers above its residue field. In lifting from $L/I_i$ to $L/I_{i+1}$ for $i\ge1$, the units upstairs are precisely the full inverse image of the units downstairs. Thus the full-inverse-image hypothesis of Lemma~\ref{lift} holds for any chosen block of consecutive layers. To apply the lemma, the additive kernel of that block must also have a table whose height is the current chain length. The blocks below are chosen to meet this second condition; an individual layer need not qualify. More explicitly, let $\rho:R\to R/J$ be the residue map for the full product, with $J$ its radical, and let $U=(R/J)^\times$. At an intermediate additive subgroup $H\subseteq J$, retain exactly
 \[
  S_H=\{x+H\in R/H:\rho(x)\in U\}.
 \]
@@ -141,7 +141,7 @@ Put $K=I_i/I_{i+2}$ and $J=I_{i+1}/I_{i+2}$. Since $2\in\mathfrak m$, $2K\subset
 For a nonempty product of finite fields with no factor of order two and at most one factor of order three, begin with that order-three factor if present. Lemma~\ref{easy}(1) supplies the initial chain and a table at every needed height for each remaining factor; Lemma~\ref{lift}(1) assembles the product. For a nonzero finite commutative ring of odd order with at most one maximal ideal of index three, all residue fields have odd order, so the order-two obstruction is absent and this initial unit set has even cardinality. Every radical factor is an additive vector space of odd characteristic. Refine it into prime-order layers and use Lemmas~\ref{easy}(2) and \ref{lift}(2); the cardinality identity above keeps every lift at even height. Thus both subcases retain the residue restrictions of Theorem~\ref{ring}; in particular they do not include $\mathbb F_3\times\mathbb F_3$. These deductions are included in this proof. The cited earlier published constructions establish the modular subcases, beginning with Preece's odd prime-power case and culminating in \cite{mod}; no priority assertion is made for the two general reductions here.
 
 \begin{proof}[Proof of sufficiency in Theorem~\ref{ring}]
-Start with the following plan for all local factors. In factors with $q=4$ or $8$, pair the radical layers. If $\ell$ is odd, reserve the first radical layer and pair the remaining ones. Pair as many reserved layers from different local factors as possible. Each such pair can be lifted simultaneously from the two residue factors. Its kernel is $E_{d+d'}$ with $d,d'\in\{2,3\}$. There is at most one unpaired reserved layer in the entire ring.
+Start with the following plan for all local factors. In factors with $q=4$ or $8$, pair the radical layers. If $\ell$ is odd, reserve the first radical layer and pair the remaining ones. Pair as many reserved layers from different local factors as possible. Each such pair can be lifted simultaneously from the two residue factors. Its kernel is $E_{d+d'}$ with $d,d'\in\{2,3\}$. There is at most one unpaired reserved layer in the entire ring. For example, $\mathbb F_4[t]/(t^2)$ is handled by the table on $(E_2\setminus\{0\})\times E_2$ as the initial unit set. Its individual $E_2$ radical layer is not among the lifting-table entries.
 
 Build the initial product of residue fields, replacing the factor of that last unpaired layer, if present, by $L/I_2$. Begin with the unique field of order three if present. Otherwise begin with any factor of this initial product. Lemmas~\ref{easy}, \ref{tables} and \ref{two} give a chain on the first factor and tables of every needed height for each subsequent one. Apply Lemma~\ref{lift}(1) successively. Every chain length is now at least two.
 

@@ -1,6 +1,6 @@
 # Finite-ring daisy chains: current scope audit
 
-Manuscript 1.3, 13 December 2026. Project direction: Willy Nilsson.
+Manuscript 1.4, 13 December 2026. Project direction: Willy Nilsson.
 Technical work and this audit: ChatGPT/Codex.
 
 ## Current mathematical scope
@@ -88,3 +88,7 @@ and an unpublished package describe that earlier state and are superseded by
 the result should be characterized substitutes for the declarations and logs.
 No independent human proof audit or exhaustive historical priority claim is
 made.
+
+## Manuscript 1.4 applicability clarification
+
+The full-inverse-image invariant alone does not permit a lift through an arbitrary radical block. The written proof selects blocks whose kernels carry tables at the current chain height. The abstract and Section 4 now state both conditions and identify the exceptional F_4[t]/(t^2) starting set. The earlier theorem audit and all twenty proof/build/check inputs remain unchanged. `Evidence/manuscript-v1.4.json` binds the present source, rebuilt PDF and unchanged inputs. No new proof or finite-program execution is asserted.
