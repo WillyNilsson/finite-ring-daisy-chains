@@ -1,0 +1,30 @@
+{
+  "manuscript_version": "1.2",
+  "base_public_commit": "dbb20784de1ce92eceae0582146753eacd963e4b",
+  "base_article": "https://certxiv.org/abs/certxiv:2612.00069v1",
+  "public_repository": "https://github.com/WillyNilsson/finite-ring-daisy-chains",
+  "proof_inputs_byte_identical": 16,
+  "lean_files_byte_identical": [
+    "DaisyTables.lean",
+    "Lift.lean",
+    "LiftProof/Lift.lean",
+    "TablesProof/DaisyTables.lean"
+  ],
+  "lean_replayed_for_this_editorial_revision": false,
+  "retained_venue_fresh_job": "job-d93e8d3130e4",
+  "retained_venue_fresh_modules": [
+    "DaisyTables",
+    "Lift"
+  ],
+  "finite_exit_code": 0,
+  "source_tex_sha256": "72292a4b47f00d8d961188f733f5dc8ff82a079adef0730367c87fd87bdfa4f7",
+  "source_pdf_sha256": "8e2a9fc9932fa3dd287c0804237a6f18ee25fd04725c80dcc40c221b76af55c1",
+  "formal_scope": "Fourteen explicit finite witnesses, four lifting helper theorems, and two proof-bearing constructor definitions. The general classification and list-to-Rows interface remain written.",
+  "changes": [
+    "Primary-source locators",
+    "Field-product and odd-order subcase explanations",
+    "Jacobson-radical identification",
+    "Intermediate additive quotient invariant",
+    "Complete declaration inventory and current public replay evidence"
+  ]
+}

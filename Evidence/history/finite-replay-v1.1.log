@@ -1,0 +1,28 @@
+all-2-4 length 16 row counts 2,3,4,5 PASS
+all-2-5 length 32 row counts 2,3,4,5 PASS
+all-2-6 length 64 row counts 2,3,4,5 PASS
+all-2-7 length 128 row counts 2,3,4,5 PASS
+all-4-2 length 16 row counts 2,3,4,5 PASS
+all-4-3 length 64 row counts 2,3,4,5 PASS
+unit-4-2 length 12 row counts 1 PASS
+unit-4-2 length 12 row counts 2,3,4,5 PASS
+unit-4-3 length 56 row counts 1 PASS
+unit-4-3 length 56 row counts 2,3,4,5 PASS
+split-2-4 length 12 row counts 1 PASS
+split-2-4 length 12 row counts 2,3,4,5 PASS
+split-2-6 length 56 row counts 1 PASS
+split-2-6 length 56 row counts 2,3,4,5 PASS
+GR(4,2) 12 including wrap (3, 1) sequence 1f2b9f31adc1db2680147cc364f53104912e2b035243cced24552a1300e35764
+GR(8,2) 48 including wrap (3, 6) sequence 79f5c6830328d11baa1726e5c77346712ae74186dd7fbfa10c5c7140a01b33e4
+GR(16,2) 192 including wrap (7, 13) sequence bb1b84fcc2528ff28235af94bc900b97f33823ad1de76e0c18a5fb8b7b105843
+GR(32,2) 768 including wrap (11, 30) sequence d5fd96d8664e6e76fca000842460a53bdc3f341893ebbbdda7f53d86ef4996c7
+GR(4,3) 56 including wrap (2, 1, 2) sequence 306fe93e80bdd7cdc0d9443abf393ea9f313059fa2dbca7427a20df06c526f1b
+GR(8,3) 448 including wrap (3, 0, 6) sequence 9269a323508ee44c55a00abb2e2ea3334ce2dfc89edc8b1e49167787bacefae5
+GR(16,3) 3584 including wrap (6, 1, 14) sequence 0b86ecfb0e03ca94927a81b97bd7fb40693e471a7a927c3d99d374eb82784ff3
+GR(32,3) 28672 including wrap (11, 0, 30) sequence 804c29cca37b186e304bf5629adec0fb3a6ea4c2261ff6c43f8a5575d9a1bcb6
+UT2(F4) 36 including wrap (1, 1, 0, 1, 1, 1) sequence ad929a2dd986b8072e0f5fe73254e2f0c2968d3a62d8460e00654b33a8d64605
+UT2(F8) 392 including wrap (1, 1, 1, 1, 1, 0, 0, 1, 1) sequence 5814f6ea2447c550829f653c69ceb5a62fb8071d453d491d0d4d6c08272f7cf2
+UT3(F4) 1728 including wrap (1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0) sequence 01a919722e4ad44a3818078823b8a1e041a6ba61d980c7b9c07fdd09982e258a
+dual F4 x dual F8 x Z/9 4032 including wrap (4, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0) sequence b94efd1cf9bcd24673843edcdaae5425f4f3c27d36e81e8184cee28aeb1d2299
+M2(F2) obstruction: every admissible step preserves parity
+PASS: fourteen witnesses, printed appendix, Lean transcription, nonsplit lifts and matrix-ring controls

@@ -1,0 +1,23 @@
+{
+  "base_commit": "dbb20784de1ce92eceae0582146753eacd963e4b",
+  "base_directory": "/workspace/scratch/9cedad61dc0d/audits/rings/release-v1.1",
+  "proof_inputs_sha256": {
+    "DaisyTables.lean": "b574abb123c45d20c3fccd1227d3127f965faacfbfaadad209195a61e9dc6118",
+    "Lift.lean": "088f179ba4cf86e5409d8fcd5fc754b376f15c4384f6c266320a8d8ce30938e4",
+    "TablesProof/DaisyTables.lean": "b574abb123c45d20c3fccd1227d3127f965faacfbfaadad209195a61e9dc6118",
+    "TablesProof/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "TablesProof/lakefile.toml": "47ff10a550fda2906a0b3e7928a053e2307a2b87823e95211f8ac7ad6f678a9b",
+    "TablesProof/lake-manifest.json": "71f9fcc2b3ab6fbad307b6a6041ed962ebad675db2e849fd07f3d8610ffbca30",
+    "LiftProof/Lift.lean": "088f179ba4cf86e5409d8fcd5fc754b376f15c4384f6c266320a8d8ce30938e4",
+    "LiftProof/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "LiftProof/lakefile.toml": "0105cc159caae9aec4ff6e30172b81598db6737f819b2a4259318dfc59d198a3",
+    "LiftProof/lake-manifest.json": "9b60167d3bcc9d912ed00d8bf8382abee96194e794d2d13cc5b80117c15beba9",
+    "certxiv.json": "3e3c879da123e75d0634504dfd7e6d082f8d9801924eb2fc1b60e492365a2514",
+    "verify_submission.py": "27c208561e9ddb1403f8db63444451044abf0dbf3f533536bffcf0a5d53ffed3",
+    "check_tables.py": "80e16b022d69a4744a7986096b32a83534f39e2e5bdd11af1fab87dd72bc3444",
+    "check_rings.py": "217a087d168e6ef391eb3deb62e63f01c2fb4f11fb6f189ea15edd8b0724652f",
+    "tables.json": "05173e9900c13d859298ad06ccc56c1c97e29b331385466b1bc802adfabb49ab",
+    "cycles.txt": "5e347d78969ba151d58ed5950f5e413eb546191b674aafb41db89ba494b64a3f"
+  },
+  "note": "No Lean, finite-verifier, witness, dependency-pin or replay-configuration changes in manuscript1.2."
+}

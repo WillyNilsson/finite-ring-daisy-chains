@@ -1,44 +1,73 @@
-# Finite-ring daisy chains: submission preparation audit
+# Finite-ring daisy chains: current scope audit
 
-13 December 2026. Project direction: Willy Nilsson. Technical work and this audit: ChatGPT/Codex.
+Manuscript 1.2, 13 December 2026. Project direction: Willy Nilsson.
+Technical work and this audit: ChatGPT/Codex.
 
-## Decision
+## Current mathematical scope
 
-The written construction survives this bounded source review. The fourteen finite witnesses have now been independently replayed and freshly checked by the Lean kernel. The classification of finite rings remains a written theorem assembled from those witnesses, the abstract lifting operations and the ring/module reduction. This packet should be described at that scope.
+The written theorem classifies finite commutative rings, and finite associative
+rings whose semisimple quotient is a nonempty product of fields, by excluding
+order-two residue fields and allowing at most one order-three residue factor.
+Fourteen finite row certificates and two general conditional lifting
+constructions have Lean support. The complete ring classification remains a
+written assembly of those ingredients.
 
-A concrete packaging omission was repaired. At pinned `paper-review` commit `aec8694f601890141c55b430f49daa37ede489eb`, `papers/Rings` contains only the TeX manuscript and its review request. The manuscript invokes `cycles.txt` in its appendix and refers to `check_tables.py`; those payloads are absent from that folder. They were recovered from `Daisy-ordering-and-finite-rings-private.zip`, whose Rings manuscript is byte-identical to the current source, SHA-256 `892c0abe70cef07fd0a5f6e18dd5aef3a936d6f7e609487de608bbf150054eb9`.
+Two previously compressed steps are now explicit. A nilpotent two-sided
+ideal J is contained in the Jacobson radical because every 1-rx with x in J
+has a geometric-series inverse. The image of the Jacobson radical in R/J
+lies in its zero radical, giving the reverse inclusion. Thus J=Jac(R).
+At every intermediate additive subgroup H inside J, the retained vertices
+are the full inverse image S_H of the fixed admissible residue units.
+For H' inside H, the next vertex set is the full inverse image of S_H and
+its size is multiplied by |H/H'|. This justifies flags through nonideals and
+preservation of even length without assigning ring structures to those
+intermediate quotients.
 
-The original mathematical source is unchanged. The restored appendix, tables and checkers allow the PDF to be built and the finite construction to be replayed. A new read-only wrapper additionally compares the printed appendix with the reconstructed cycles and the explicit Lean lists. The PDF was rebuilt successfully to six pages.
+The field-product subcase and the odd-order-ring subcase now have their own
+short deductions from the elementary tables and lifting lemmas. Historical
+claims are restricted to the modular predecessors with exact primary-source
+locators; bounded passage notes appear in `Evidence/primary-source-passages.md`.
 
-## What was checked mathematically
+## Exact verification evidence
 
-The obstruction from a residue field of order two is immediate: two units have difference zero after reduction. With two residue fields of order three, both coordinates must change sign at every step, preserving their ratio and preventing a cycle through all unit residues. The surjection of units through a nilpotent ideal gives the same necessity in the stated associative setting.
+| Project | Source-identical target | Independent venue result |
+| --- | --- | --- |
+| TablesProof | Fourteen `DaisyTables.test01`–`test14` finite witnesses | Build exit 0; `lake env leanchecker --fresh DaisyTables` exit 0 |
+| LiftProof | Four helper theorems and `DaisyLift.product`/`DaisyLift.pull` constructors | Build exit 0; `lake env leanchecker --fresh Lift` exit 0 |
 
-The additive lifting argument does not assume a splitting. Representatives of the quotient cycle give fixed offsets between fibers, and the table differences enumerate the kernel. The final row increments the column, so the cyclic wrap is included.
+Both results are from public job
+[job-d93e8d3130e4](https://certxiv.org/api/v1/jobs/job-d93e8d3130e4), Lean 4.33.1,
+commit `dbb20784de1ce92eceae0582146753eacd963e4b`.
+`Evidence/venue-fresh-receipt.json` records the command, toolchain, source
+revision and exit status; the unabridged public job log is adjacent.
+The article is declared/displayed TCB-2. The Lean job separately records
+kernel evidence for these formal targets. Neither label changes their scope.
 
-For two consecutive characteristic-two composition factors, multiplication by the central scalar two has image either zero or the whole intermediate simple factor. Thus the additive group is either elementary abelian of dimension 2d or a product of d cyclic groups of order four. The residue-field orders four and eight require pairing their layers. Pairing reserved layers across different local factors leaves at most one unpaired layer; that layer is incorporated in the initial unit subset, where the height-one witness is available. All later chain lengths are at least two. The other binary dimensions split into increments between four and seven. Odd-characteristic lifting occurs at an even cycle length because the initial unit product already contains an odd-order field factor.
+The automatic public declaration list is abbreviated. `CLAIMS.md` explicitly
+identifies every witness, the four helpers, and the two construction
+definitions. The latter contain proof fields and are checked by the kernel,
+although the venue's syntactic count of eighteen *theorems* excludes them.
+The root `DaisyTables.lean` and `Lift.lean` files are inspection copies,
+byte-identical to the files compiled inside the two selected projects.
 
-In the associative extension the lifted idempotents need not be central. The decomposition into the additive groups e_i R suffices. The corner ring e_i R e_i has a nilpotent ideal and field quotient, so every simple left-module factor is that field. The central scalar 2e_i gives the same two-layer argument. No decomposition as a product of commutative rings is used there.
+No Lean, witness, verifier, dependency or replay-configuration change was made
+in manuscript 1.2. The byte comparison is recorded in
+`Evidence/proof-inputs-unchanged.json`. The PDF was rebuilt from its revised
+source and the finite wrapper rerun. No extra local kernel replay is asserted
+for this editorial revision.
 
-I found no missing hypothesis in these steps. This was a focused reconstruction, not an exhaustive independent rederivation of every external ring-theoretic result. The finite commutative decomposition is supported by [Stacks, Section 10.53](https://stacks.math.columbia.edu/tag/00J4). The cited [Bors–Wang paper](https://arxiv.org/abs/2207.09642) provides the orthomorphism background; its general generation result is not used as a substitute for the prescribed-height tables.
+## Remaining formal boundary and history
 
-## Fresh verification and exact formal boundary
+The adapter from encoded `List.Perm` certificates to the `Rows` equivalences,
+the extension to arbitrary heights, composition-factor selection and the
+general ring/module reduction remain written mathematics. The existing
+constructors accept concrete row equivalences and edge identities; they do
+not assume the desired full classification or the lifted chain.
 
-`verify_submission.py` runs in isolated standard-library Python. It reconstructs all fourteen cycles from the tabulated permutations, checks every relevant row difference, checks the height-one/two/three witnesses and the four/five-row extensions, compares every printed appendix row and every explicit Lean A/P/Q list, then checks the nonsplit and triangular-ring examples. The largest explicit cycle has 28,672 units. The M_2(F_2) negative example checks every admissible step's parity obstruction.
-
-`TablesProof` is a standalone dependency-free Lean 4.33.1 project. All fourteen `DaisyTables.test01` through `test14` declarations compiled and passed `leanchecker --fresh -v DaisyTables`. The proof uses `decide +kernel`, not `native_decide`. The printed axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.
-
-The original `Lift.lean` is included for inspection and its two constructions were read against the manuscript. This preparation's standalone build does not compile it or the full ring classification. The list-to-equivalence adapter, extension to arbitrary heights, composition-series assembly and ring classification are written arguments. A successful replay of the finite lists does not certify those steps by itself.
-
-## Reproduction
-
-```sh
-python3 -I -S -B verify_submission.py
-cd TablesProof
-lake build
-lake env leanchecker --fresh -v DaisyTables
-cd ..
-tectonic source.tex
-```
-
-The root `certxiv.json` explicitly selects the wrapper and the finite-witness Lean project. `SHA256SUMS` records the prepared files. No certXiv submission, public certificate or external review request occurred in this preparation. No priority claim is established by this bounded review.
+The earlier tables-only preparation report is archived unchanged as
+`Evidence/history/AUDIT-v1.0.md`. Its statements about an unbuilt lifting file
+and an unpublished package describe that earlier state and are superseded by
+`LIFT_VERIFICATION.md` and the current venue receipts. No instruction about how
+the result should be characterized substitutes for the declarations and logs.
+No independent human proof audit or exhaustive historical priority claim is
+made.

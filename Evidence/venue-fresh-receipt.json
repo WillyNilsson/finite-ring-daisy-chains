@@ -1,0 +1,35 @@
+{
+  "job_url": "https://certxiv.org/api/v1/jobs/job-d93e8d3130e4",
+  "commit_sha": "dbb20784de1ce92eceae0582146753eacd963e4b",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "status": "verified",
+  "commands": [
+    {
+      "directory": "TablesProof",
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "--fresh",
+        "DaisyTables"
+      ],
+      "exit_code": 0
+    },
+    {
+      "directory": "LiftProof",
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "--fresh",
+        "Lift"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source": "Extracted from the public venue job log; not a new local replay.",
+  "article_declared_tcb": "TCB-2",
+  "venue_kernel_job_earned_tcb": "TCB-0",
+  "article_displayed_tcb": "TCB-2",
+  "formal_scope": "Fourteen finite list witnesses, four lifting helper theorems, and proof-bearing product/pull constructors. The full ring classification remains written."
+}
