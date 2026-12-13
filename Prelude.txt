@@ -1,0 +1,40 @@
+import Std
+/-!
+Fourteen concrete finite witnesses. Only Std. The checker uses kernel reduction of
+list permutation statements, not native_decide, code generation or a solver.
+Words are base-b integers, with most significant coordinate first.
+-/
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+namespace DaisyTables
+
+def minus (b : Nat) : Nat → Nat → Nat → Nat
+ | 0, _, _ => 0
+ | d+1, x, y => b * minus b d (x / b) (y / b) + (x % b + b - y % b) % b
+
+def hasOdd : Nat → Nat → Bool
+ | 0, _ => false
+ | d+1, x => x%2 == 1 || hasOdd d (x/4)
+
+def labels (kind b d : Nat) : List Nat :=
+  if kind == 0 then List.range (b^d)
+  else if kind == 1 then (List.range (b^d)).filter (hasOdd d)
+  else (List.range (b^d)).drop (b^(d/2))
+
+def roll : List Nat → List Nat
+ | [] => []
+ | x::xs => xs ++ [x]
+
+def goes (b d : Nat) (s a c : List Nat) : Prop :=
+  (List.zipWith (minus b d) a c).Perm s
+
+def one (kind b d : Nat) (a : List Nat) : Prop :=
+  let s := labels kind b d
+  a.Perm s ∧ goes b d s a (roll a)
+
+def many (kind b d : Nat) (a p q : List Nat) : Prop :=
+  let s := labels kind b d
+  a.Perm s ∧ p.Perm s ∧ q.Perm s ∧
+  goes b d s a p ∧ goes b d s p a ∧ goes b d s a q ∧
+  goes b d s q p ∧ goes b d s p (roll a)
+

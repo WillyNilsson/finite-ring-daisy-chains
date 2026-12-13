@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[unicode,colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\diam}{\operatorname{diam}}
+\setlength{\emergencystretch}{2em}
+\usepackage{verbatim}
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{.23em}
+\author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
+\date{12 December 2026 \quad $\cdot$ \quad Private draft 1.0}
+
+\title{Daisy chains in finite rings with a product of fields as semisimple quotient}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $R$ be a nonzero finite commutative ring with identity. Its units can be arranged in a circle so that the successive differences list the units once each if and only if $R$ has no residue field of order two and at most one maximal ideal of index three. The new issue beyond products of fields and rings of odd order is lifting a cycle through a radical of even order. We group small composition factors into pairs. At most one remaining layer is incorporated in the initial ring. Fourteen finite lists complete the proof. The classification extends to associative rings with a nilpotent ideal whose quotient is a product of fields.
+\end{abstract}
+
+\section{A classification}
+For a finite nonempty subset $S$ of an additive abelian group, call a cyclic list of all elements of $S$ a \emph{daisy chain} if its outgoing differences $x_i-x_{i+1}$ also enumerate $S$ without repetition. Indices include the last-to-first step.
+
+\begin{theorem}\label{ring}
+Let $R$ be a finite commutative ring with identity and $1\ne0$. Its group of units admits a daisy chain if and only if both conditions hold.
+\begin{enumerate}
+\item No maximal ideal has index two.
+\item At most one maximal ideal has index three.
+\end{enumerate}
+\end{theorem}
+If one uses the zero ring with $0=1$, its single unit gives a one-term chain. The index-three condition counts maximal ideals, even when their residue fields are isomorphic.
+
+Preece introduced daisy chains for modular units \cite{preece}. His forward sign convention gives the same question on sets closed under negation. Sun proved the odd prime-power case and asked for all odd moduli \cite[Theorem and Remark 1.4]{sun}. The team's earlier modular proof \cite{mod} uses the cyclicity of the unit groups of odd prime powers. The present proof uses only field cyclicity and the additive groups of certain subquotients. For instance, it covers $\mathbb F_4[t]/(t^k)$ for every $k$, and products of such rings with $\Z/9\Z$. The product $\mathbb F_3\times\mathbb F_3$ fails.
+
+\paragraph{Necessity.}
+The units map onto the nonzero elements of each residue field, and onto any product of those sets, by the finite local decomposition. In a field of order two any difference of two units is zero. In a field of order three each admissible step must change sign. With two such coordinates their ratio would be constant throughout the cycle, whereas both ratios occur.
+
+\paragraph{Method and contributions.}
+Willy Nilsson directed the project. ChatGPT/Codex developed the construction, found the tables, wrote the paper and ran the checks. The Lean files certify explicit list permutations and the abstract lifting operations separately. The ring-theoretic reduction is a written proof. The separate public Lean proof of the modular case does not imply Theorem~\ref{ring}. No human proof verification by Nilsson, referee assessment or priority determination is claimed.
+
+\section{Lifting a cycle}
+A table of height $r$ on $S$ consists of $r$ rows $A_0,\dots,A_{r-1}$, each a permutation of $S$. Write $A^+$ for a left cyclic shift by one place. Require that every row in
+\[
+ A_0-A_1,\quad A_1-A_2,\ \ldots,\quad A_{r-2}-A_{r-1},\quad A_{r-1}-A_0^+
+\]
+also permute $S$, using just the last expression for height one. Subtraction is entrywise.
+
+\begin{lemma}\label{lift}
+Suppose $a_0,\ldots,a_{r-1}$ is a daisy chain on $B$ and $A$ is a table of height $r$ on $S$.
+\begin{enumerate}
+\item There is a daisy chain on $B\times S$.
+\item If $\pi:G\to G'$ is a surjection of finite abelian groups, $B\subseteq G'$ and $S=\ker\pi$, then there is a daisy chain on $\pi^{-1}B$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Read columns in order, and rows from top to bottom within a column. Use $(a_i,A_i(j))$ in the first case and $x_i+A_i(j)$ in the second, where $\pi x_i=a_i$. Each row covers its fiber. The projection of an outgoing difference identifies its source row. In that row the differences exhaust the corresponding fiber by the table condition, since a step out of the last row increments the column cyclically. In the second case the fixed offset $x_i-x_{i+1}$ requires no additive splitting of $\pi$.
+\end{proof}
+
+If $S=-S$, a height-two table $A,P$ extends to every even height by repeating the pair. The new interior transition is $P-A$. If also $A,Q,P$ is a height-three table, prepend copies of $A,P$ to obtain every odd height at least three. In terms of the transition permutations mapping entries of one row to corresponding entries of the next, each permutation and its difference from the identity must permute $S$. The transition product over a turn is a single cycle. For a full group these are orthomorphisms up to the sign convention. General generation and parity results appear in Bors and Wang \cite{bw}. Here we need a prescribed short number of transitions and sometimes a proper subset.
+
+\begin{lemma}\label{easy}
+The following tables exist.
+\begin{enumerate}
+\item For $\mathbb F_q^\times$, $q\ge4$, every positive height works. For $\mathbb F_3^\times$ height one works.
+\item For the full additive group $\Z/p\Z$ with $p$ odd, every positive even height works.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose a generator $g$ of the field's multiplicative group and write $g=c_0\cdots c_{r-1}$ with each $c_i\ne1$. For odd $r$ use $g$ and inverse pairs. For even $r$ begin with $u,g/u$ where $u\notin\{1,g\}$ is a unit. Put $h_i=\prod_{j<i}c_j$ and take $A_i(j)=h_i g^j$. The row differences are $h_i(1-c_i)g^j$, including the last by $h_r=g$. For the second assertion take $A(j)=j$ and $P(j)=-j$. The two differences are $2j$ and $-2j-1$.
+\end{proof}
+
+\section{Fourteen finite witnesses}
+Use additive coordinates. Write $E_d=(\Z/2\Z)^d$ and $C_d=(\Z/4\Z)^d$. Four kinds of sets suffice.
+\[
+\begin{array}{c|c|c}
+ S&\text{indices}&\text{heights available}\\\hline
+ E_d&d=4,5,6,7&r\ge2\\
+ C_d&d=2,3&r\ge2\\
+ C_d\setminus 2C_d&d=2,3&r\ge1\\
+ (E_d\setminus\{0\})\times E_d&d=2,3&r\ge1
+\end{array}
+\]
+\begin{lemma}\label{tables}
+All entries of the table above hold.
+\end{lemma}
+\begin{proof}
+The appendix gives every initial row $A$. For height one the row itself works. For an entry marked 2 use $P=T(A),\, Q=T^2(A)$ entrywise. On a two-digit block $T(x,y)=(y,x+y)$ and on a three-digit block $T(x,y,z)=(y,z,x+y)$, in the indicated base. For the last family split into its two indicated blocks. For every other family use consecutive pairs, except that an odd number of digits begins with one triple. Verify the following lists against $S$.
+\[
+\begin{array}{ll}
+\text{mark 1}& A,\ A-A^+,\\
+\text{mark 2}& A,\ P,\ Q,\ A-P,\ P-A,\ A-Q,\ Q-P,\ P-A^+ .
+\end{array}
+\]
+Each listed row contains every member of $S$ once. These finite comparisons give $A,P$ and $A,Q,P$ at heights two and three, so the extension rule proves the lemma.
+
+For reproducibility, a direct verification loop is as follows. In each list use base-$b$ digits of the prescribed fixed length, performing every subtraction coordinatewise modulo $b$.
+\begin{verbatim}
+for each witness:
+    form the indicated lists, rotating A by one for the last edge
+    for each list L:
+        assert sorted(L) == sorted(S)
+\end{verbatim}
+The accompanying \texttt{check\_tables.py} checks this independently of the search algorithm. \texttt{DaisyTables.lean} checks explicit lists $A,P,Q$ and their differences as \texttt{List.Perm} propositions by kernel reduction. The construction of $P,Q$ from $T$ is a convenience for printing the witnesses. The Lean checks do not need a theorem about $T$.
+\end{proof}
+
+
+\section{Assembling a finite ring}
+We use the standard decomposition of a finite commutative ring into finite local rings \cite{stacks}. Write a local factor as $L$ with residue field $k$ of order $q$ and maximal ideal $\mathfrak m$. Choose a composition series of the $L$-module $L$,
+\[
+ L=I_0\supset I_1=\mathfrak m\supset I_2\supset\cdots\supset I_{\ell+1}=0 .
+\]
+Each simple quotient is isomorphic to $k$, since a nonzero vector generates it and its annihilator is maximal. The factor has $\ell$ layers above its residue field. In lifting from $L/I_i$ to $L/I_{i+1}$ for $i\ge1$, the units upstairs are precisely the full inverse image of the units downstairs. Thus Lemma~\ref{lift} applies to any consecutive group of layers. An intermediate additive subgroup need not be an ideal, since one can take successive inverse images of the same subset in additive quotients.
+
+\begin{lemma}\label{two}
+Let $q=2^d$. An additive group $I_i/I_{i+2}$ for two consecutive composition factors is isomorphic to either $E_{2d}$ or $C_d$. In particular if $i=0$ the unit set of $L/I_2$ is additively identified with $(E_d\setminus\{0\})\times E_d$ or with $C_d\setminus2C_d$, respectively.
+\end{lemma}
+\begin{proof}
+Put $K=I_i/I_{i+2}$ and $J=I_{i+1}/I_{i+2}$. Since $2\in\mathfrak m$, $2K\subseteq J$ and $2J=0$. Simplicity gives $2K=0$ or $2K=J$. In the first case choose binary coordinates respecting the subspace $J$. In the second, $K$ has exponent four and $|2K|=2^d$, $|K|=2^{2d}$. Its decomposition as an abelian group has exactly $d$ cyclic factors of order four and none of order two. For $i=0$ the units are exactly the complement of $J$.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{ring}]
+Start with the following plan for all local factors. In factors with $q=4$ or $8$, pair the radical layers. If $\ell$ is odd, reserve the first radical layer and pair the remaining ones. Pair as many reserved layers from different local factors as possible. Each such pair can be lifted simultaneously from the two residue factors. Its kernel is $E_{d+d'}$ with $d,d'\in\{2,3\}$. There is at most one unpaired reserved layer in the entire ring.
+
+Build the initial product of residue fields, replacing the factor of that last unpaired layer, if present, by $L/I_2$. Begin with the unique field of order three if present. Otherwise begin with any factor of this initial product. Lemmas~\ref{easy}, \ref{tables} and \ref{two} give a chain on the first factor and tables of every needed height for each subsequent one. Apply Lemma~\ref{lift}(1) successively. Every chain length is now at least two.
+
+First lift the paired reserved layers, using the elementary groups just described. Then lift the within-factor pairs in order. Lemma~\ref{two} gives either $E_{2d}$ or $C_d$ with $d=2,3$, all covered by Lemma~\ref{tables}. Thus every lift is available at the current chain length, including odd lengths.
+
+For a residue field of order $2^d$ with $d\ge4$, each layer is additively $E_d$. Split $d$ into a sum of integers from 4 to 7, by subtracting 4 until the remainder lies in this interval. Use a flag of additive subgroups with those dimensions as successive increments and apply Lemma~\ref{tables}.
+
+Finally each odd-characteristic layer is additively a vector space over an odd prime field. Split it into layers of prime order. Whenever such a layer occurs, the initial product already included the units of an odd-order field and so had even size. All subsequent lifts preserve even length. Lemma~\ref{easy}(2) finishes the construction.
+\end{proof}
+
+\paragraph{Example.}
+Take $\mathbb F_4[t]/(t^2)\times\mathbb F_8[u]/(u^2)\times\Z/9\Z$. The initial fields give length $2\cdot3\cdot7=42$, starting with $\mathbb F_3$. The two binary radical layers combine to $E_5$, giving length $1344$. The last additive layer has order three, giving $4032$ units. For $\mathbb F_4[t]/(t^2)$ alone, the last family in Lemma~\ref{tables} instead supplies the initial height-one chain directly.
+
+\paragraph{Why grouping is useful.}
+One cannot simply replace $p$ by 2 in the alternating-sign construction. Even the whole kernel $E_2$ has no table of any height. Every permutation of its four points is affine. For an admissible transition the linear part $D$ and $I-D$ are both invertible, so $D$ permutes the three nonzero vectors cyclically. Both that permutation and every translation are even. A product of such transitions cannot be a four-cycle. The grouping argument avoids this obstruction without imposing extra conditions on $R$.
+
+
+\section{Nilpotent extensions of products of fields}
+The proof has a larger scope than the commutative statement.
+\begin{theorem}\label{assoc}
+Let $R$ be a finite associative ring with identity. Suppose $J$ is a nilpotent two-sided ideal and $R/J\simeq\prod_{i=1}^t k_i$ is a nonempty product of finite fields. Then $R^\times$ has a daisy chain if and only if no $k_i$ has order two and at most one has order three.
+\end{theorem}
+\begin{proof}
+Units are exactly the inverse image of the units modulo $J$. Indeed a lift of an inverse gives a left and a right inverse after correcting the two products by finite geometric series. This proves necessity as before.
+
+Lift the coordinate idempotents of the product to pairwise orthogonal idempotents $e_i$ with sum one. For clarity, if $x$ is idempotent modulo $J$, replace $x$ by $3x^2-2x^3$. Its new idempotence error is divisible as an integer polynomial by $(x^2-x)^2$. Iteration gives an idempotent and preserves the image. After lifting the first one, work in $(1-e_1)R(1-e_1)$, which surjects onto the remaining factors with nilpotent kernel. Continue, taking the final complementary idempotent. No centrality of the lifts is needed.
+
+Additively $R=\bigoplus_i e_iR$. Put $L_i=e_iRe_i$ and $M_i=e_iR$. The ring $L_i$ has nilpotent ideal $e_iJe_i$ with quotient $k_i$. The left $L_i$-module $M_i$ surjects onto $k_i$ with kernel $e_iJ$. A tuple represents a unit exactly when each coordinate lies outside that kernel. Choose a composition series of $M_i$ beginning with $M_i\supset e_iJ$. Every simple quotient is a one-dimensional $k_i$-space, since the nilpotent ideal must annihilate a simple module (otherwise its successive powers act surjectively). The proof of Lemma~\ref{two} applies verbatim to two successive layers, using the central scalar $2e_i$ in place of $2$. Its initial subset is the complement of the second layer in the two-layer additive quotient. The entire pairing and lifting argument of Section 4 now applies to these modules. All maps used after the decomposition are additive.
+\end{proof}
+
+For example, upper triangular matrices over $\mathbb F_4$ of any positive size satisfy the criterion, by quotienting out the strictly upper triangular ideal. The hypothesis on the quotient matters. In $M_2(\mathbb F_2)$, if two units $x,y$ have invertible difference, $x^{-1}y$ acts on the three nonzero vectors without a fixed point. It is a three-cycle. Hence every admissible step preserves permutation parity, whereas $\operatorname{GL}_2(\mathbb F_2)$ realizes both parities.
+
+\paragraph{Formal boundary.}
+The attached \texttt{Lift.lean} proves the two constructions of Lemma~\ref{lift} for tables supplied as equivalences with the indicated edge identities. It handles arbitrary surjective additive maps and both kinds of wrap. The fourteen finite checks in \texttt{DaisyTables.lean} use permutations of lists. The interface from those lists to the abstract table type, extension to arbitrary heights, the module decomposition and the ring classification remain written mathematics.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{preece} D. A. Preece, \href{https://ajc.maths.uq.edu.au/pdf/41/ajc_v41_p297.pdf}{Daisy chains---a fruitful combinatorial concept}, Australas. J. Combin. 41 (2008), 297--316.
+\bibitem{sun} Z.-W. Sun, \href{https://arxiv.org/abs/1309.1679}{Some new problems in additive combinatorics}, Theorem and Remark 1.4.
+\bibitem{mod} W. Nilsson (project direction), ChatGPT/Codex (technical work), \href{https://certxiv.org/abs/certxiv:2612.00061v1}{A daisy chain for every odd modulus}, certXiv:2612.00061v1 (2026).
+\bibitem{bw} A. Bors and Q. Wang, \href{https://arxiv.org/abs/2207.09642}{Compositions and parities of complete mappings and of orthomorphisms}.
+\bibitem{stacks} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/00J4}{Artinian rings}, Section 10.53.
+\end{thebibliography}
+\newpage
+\normalsize
+\appendix
+\section{The initial rows}
+In a label \texttt{kind-b-d}, entries encode $d$ digits in base $b$, most significant first, including leading zeros. \texttt{all} uses every word. \texttt{unit} uses words with at least one odd digit. \texttt{split} uses words whose first half is nonzero. The number after the slash is the mark in Lemma~\ref{tables}. Lines inside one list continue in order.
+\begingroup\footnotesize
+\verbatiminput{cycles.txt}
+\endgroup
+\end{document}

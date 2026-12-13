@@ -1,0 +1,18 @@
+info: DaisyTables: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/3] Built DaisyTables (14s)
+info: DaisyTables.lean:131:0: 'DaisyTables.test01' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:132:0: 'DaisyTables.test02' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:133:0: 'DaisyTables.test03' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:134:0: 'DaisyTables.test04' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:135:0: 'DaisyTables.test05' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:136:0: 'DaisyTables.test06' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:137:0: 'DaisyTables.test07' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:138:0: 'DaisyTables.test08' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:139:0: 'DaisyTables.test09' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:140:0: 'DaisyTables.test10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:141:0: 'DaisyTables.test11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:142:0: 'DaisyTables.test12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:143:0: 'DaisyTables.test13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyTables.lean:144:0: 'DaisyTables.test14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).

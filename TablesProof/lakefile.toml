@@ -1,0 +1,6 @@
+name = "DaisyTables"
+version = "1.1.0"
+defaultTargets = ["DaisyTables"]
+
+[[lean_lib]]
+name = "DaisyTables"
