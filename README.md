@@ -1,4 +1,4 @@
-# Daisy chains in finite rings: manuscript 1.2
+# Daisy chains in finite rings: manuscript 1.3
 
 Willy Nilsson directed the project. ChatGPT/Codex performed the mathematical,
 computational, formal and manuscript work.
@@ -8,15 +8,24 @@ Read `source.pdf`, `CLAIMS.md`, `AUDIT.md`, `LIFT_VERIFICATION.md`, and
 proof. Two independent Lean projects cover fourteen explicit finite witnesses
 and the conditional product/quotient lifting constructions.
 
-This revision responds to the version-one review. It gives exact historical
-locators, explains the product-of-fields and odd-order subcases, proves in the
-text that the ideal in the associative theorem is the Jacobson radical, and
-states the invariant at every intermediate additive quotient: all lifts of
-the fixed admissible residues are retained. The complete formal inventory and
-both venue fresh-check receipts are now displayed together.
+This revision responds to the public review of
+[certXiv:2612.00069v2](https://certxiv.org/abs/certxiv:2612.00069v2), whose source
+is `92d653ffbbdd3b1ca836cdae3fad3f670c845de4` and whose manuscript number is 1.2.
+Manuscript 1.3 proves the finite-radical nilpotence link, states the residue
+restrictions in both easy subcases, requires a nonempty table set, and explains
+the central-scalar submodule dichotomy, including the noncommutative corner.
+Its classification and formal boundary are unchanged.
+
+The complete formal inventory is **fourteen witness theorems** (`test01`–`test14`),
+**four lifting helper theorems**, and **two proof-bearing constructor
+definitions**, `DaisyLift.product` and `DaisyLift.pull`. The venue's syntactic
+count of eighteen theorems excludes those two definitions. Its abbreviated
+structured list ending at `test11` does not replace the complete inventory in
+`CLAIMS.md` and the successful whole-module replay log.
 
 No Lean source, witness, finite checker, dependency pin or replay configuration
-changed. The source-identical projects were independently built and freshly
+changed from manuscript 1.2. No proof tests were rerun for this prose revision;
+the PDF was rebuilt. The source-identical projects were independently built and freshly
 kernel-checked by certXiv at commit
 `dbb20784de1ce92eceae0582146753eacd963e4b`, job
 [job-d93e8d3130e4](https://certxiv.org/api/v1/jobs/job-d93e8d3130e4).
@@ -57,3 +66,7 @@ The old tables-only preparation report is preserved as the explicitly
 historical `Evidence/history/AUDIT-v1.0.md`. It is superseded by the current
 audit and the two-project evidence. The public source repository is
 <https://github.com/WillyNilsson/finite-ring-daisy-chains>.
+
+`references.bib` matches the five entries printed in the manuscript. The
+historical passage notes are explicitly bounded paraphrases, not quotations
+or independent proof certificates.

@@ -1,4 +1,4 @@
-# Claim-to-proof map: manuscript 1.2
+# Claim-to-proof map: manuscript 1.3
 
 | Claim | Actual formal object | Exact scope |
 | --- | --- | --- |
@@ -6,7 +6,13 @@
 | Product lifting | `DaisyLift.product` | A checked definition constructing `Chain (B×S)` from a chain on B and the required `Rows` on S. Vertex and difference maps are equivalences. |
 | Quotient lifting | `DaisyLift.pull` | A checked definition constructing a chain on the full preimage under a surjective additive homomorphism, given the quotient chain and kernel `Rows`. It does not assume the desired lifted chain. |
 | Finite commutative-ring classification | Manuscript Theorem 1 | Written assembly. The list-to-equivalence adapter, arbitrary-height extension and ring/module reduction are not fully formalized. |
-| Associative nilpotent-ideal extension | Manuscript final theorem | Written proof. The nilpotent ideal equals the Jacobson radical under the product-of-fields quotient assumption. |
+| Associative nilpotent-ideal extension | Manuscript final theorem | Written proof. The nilpotent ideal equals the Jacobson radical under the product-of-fields quotient assumption. The text also proves that the Jacobson radical of every finite ring is nilpotent, completing the link to the title. |
+
+Manuscript 1.3 changes no formal target. The field-product and odd-order
+subcases explicitly retain the residue restrictions. Tables are on finite
+nonempty sets at positive heights. The two-layer argument identifies the
+image of the central scalar 2 as a submodule of the simple bottom layer;
+in a noncommutative corner the scalar is its central element `2e_i`.
 
 ## Complete declaration inventory
 
@@ -35,7 +41,8 @@ axiom lists, and successful fresh checks of both complete modules. The exact
 commands, toolchain, source revision and exits are preserved in
 `Evidence/venue-fresh-receipt.json` and `Evidence/venue-lean-v1.log`.
 
-`Rows` supplies concrete rowwise equivalences and ordinary/wrapped edge
-identities. Translating the certified encoded lists into those equivalences
+`Rows` supplies a positive width, concrete rowwise equivalences and
+ordinary/wrapped edge identities. At the positive height of `Chain`, these
+equivalences require a nonempty table set. Translating the certified encoded lists into those equivalences
 remains a written step. The general classification is not a premise of either
 Lean project and is not an end-to-end conclusion of their formal targets.

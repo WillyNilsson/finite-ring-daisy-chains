@@ -418,12 +418,10 @@ LaTeX Font Info:    Trying to load font information for U+euf on input line 123
 .
 (ueuf.fd
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
-) [3] [4] [5] [6
-
-]
+) [3] [4] [5] [6]
 File: "cycles.txt"  (verbatim)
  [7] (source.aux)
 Package rerunfilecheck Info: File `source.out' has not changed.
 (rerunfilecheck)             Checksum: 10BE667CDDB6B6DF8D63B869EAAD1509;994.
  )
-Output written on source.xdv (7 pages, 190800 bytes).
+Output written on source.xdv (7 pages, 201048 bytes).

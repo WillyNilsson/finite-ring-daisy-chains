@@ -1,6 +1,6 @@
 # Finite-ring daisy chains: current scope audit
 
-Manuscript 1.2, 13 December 2026. Project direction: Willy Nilsson.
+Manuscript 1.3, 13 December 2026. Project direction: Willy Nilsson.
 Technical work and this audit: ChatGPT/Codex.
 
 ## Current mathematical scope
@@ -23,8 +23,22 @@ its size is multiplied by |H/H'|. This justifies flags through nonideals and
 preservation of even length without assigning ring structures to those
 intermediate quotients.
 
-The field-product subcase and the odd-order-ring subcase now have their own
-short deductions from the elementary tables and lifting lemmas. Historical
+The converse link needed by the title is explicit in manuscript 1.3: powers
+of the Jacobson radical I stabilize, and a nonzero stable power M would have
+a simple quotient T. The equations IM=M and IT=0 contradict each other on T.
+Hence I is nilpotent. This is a written finite-module argument, not a new
+Lean declaration.
+
+The field-product subcase explicitly excludes factors of order two and
+permits at most one factor of order three. The nonzero commutative odd-order
+subcase explicitly permits at most one index-three maximal ideal; it does
+not include F_3 × F_3. Tables require a finite nonempty set and positive height,
+matching the positive width used by the lifting constructors.
+
+The two-layer proof now states why the image of multiplication by the
+central scalar 2 is a submodule of the simple bottom layer. In a corner ring
+e_iRe_i the same argument uses its central scalar 2e_i, for a residue field
+of characteristic two. Historical
 claims are restricted to the modular predecessors with exact primary-source
 locators; bounded passage notes appear in `Evidence/primary-source-passages.md`.
 
@@ -51,10 +65,13 @@ The root `DaisyTables.lean` and `Lift.lean` files are inspection copies,
 byte-identical to the files compiled inside the two selected projects.
 
 No Lean, witness, verifier, dependency or replay-configuration change was made
-in manuscript 1.2. The byte comparison is recorded in
+from public manuscript 1.2 at commit
+`92d653ffbbdd3b1ca836cdae3fad3f670c845de4`. The byte comparison is recorded in
 `Evidence/proof-inputs-unchanged.json`. The PDF was rebuilt from its revised
-source and the finite wrapper rerun. No extra local kernel replay is asserted
-for this editorial revision.
+source. No finite proof tests or local kernel replay were rerun for manuscript
+1.3. The retained `Evidence/current-finite-replay.json` and its log describe
+the successful manuscript-1.2 run; the unchanged checker and witness bytes
+are identified separately from the changed prose.
 
 ## Remaining formal boundary and history
 

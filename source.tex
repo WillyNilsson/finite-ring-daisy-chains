@@ -24,7 +24,7 @@
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{.23em}
 \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
-\date{13 December 2026 \quad $\cdot$ \quad Manuscript 1.2}
+\date{13 December 2026 \quad $\cdot$ \quad Manuscript 1.3}
 
 \title{Daisy chains in finite rings with a product of fields as semisimple quotient}
 \begin{document}
@@ -54,14 +54,14 @@ The units map onto the nonzero elements of each residue field, and onto any prod
 Willy Nilsson directed the project. ChatGPT/Codex developed the construction, found the tables, wrote the paper and ran the checks. The dependency-free \texttt{TablesProof} project certifies the fourteen explicit list permutations. The separate \texttt{LiftProof} project certifies the abstract product and quotient lifting operations, using equivalences and exact edge equations. Their connection to the printed lists and the selection of composition factors is part of the written proof. The ring-theoretic reduction is a written proof. The separate public Lean proof of the modular case does not imply Theorem~\ref{ring}. The venue has independently replayed both Lean projects at the source revision recorded with this manuscript. This does not formalize the remaining written steps. No independent human proof audit or exhaustive priority determination is claimed.
 
 \section{Lifting a cycle}
-A table of height $r$ on $S$ consists of $r$ rows $A_0,\dots,A_{r-1}$, each a permutation of $S$. Write $A^+$ for a left cyclic shift by one place. Require that every row in
+For a finite nonempty subset $S$ of an additive abelian group and a positive integer $r$, a table of height $r$ on $S$ consists of $r$ rows $A_0,\dots,A_{r-1}$, each a permutation of $S$. Write $A^+$ for a left cyclic shift by one place. Require that every row in
 \[
  A_0-A_1,\quad A_1-A_2,\ \ldots,\quad A_{r-2}-A_{r-1},\quad A_{r-1}-A_0^+
 \]
 also permute $S$, using just the last expression for height one. Subtraction is entrywise.
 
 \begin{lemma}\label{lift}
-Suppose $a_0,\ldots,a_{r-1}$ is a daisy chain on $B$ and $A$ is a table of height $r$ on $S$.
+Suppose $a_0,\ldots,a_{r-1}$ is a daisy chain on $B$ and $A$ is a table of height $r$ on a finite nonempty set $S$.
 \begin{enumerate}
 \item There is a daisy chain on $B\times S$.
 \item If $\pi:G\to G'$ is a surjection of finite abelian groups, $B\subseteq G'$ and $S=\ker\pi$, then there is a daisy chain on $\pi^{-1}B$.
@@ -134,11 +134,11 @@ For $H'\subseteq H$, the map $R/H'\to R/H$ has $S_{H'}$ as the full inverse imag
 Let $q=2^d$. An additive group $I_i/I_{i+2}$ for two consecutive composition factors is isomorphic to either $E_{2d}$ or $C_d$. In particular if $i=0$ the unit set of $L/I_2$ is additively identified with $(E_d\setminus\{0\})\times E_d$ or with $C_d\setminus2C_d$, respectively.
 \end{lemma}
 \begin{proof}
-Put $K=I_i/I_{i+2}$ and $J=I_{i+1}/I_{i+2}$. Since $2\in\mathfrak m$, $2K\subseteq J$ and $2J=0$. Simplicity gives $2K=0$ or $2K=J$. In the first case choose binary coordinates respecting the subspace $J$. In the second, $K$ has exponent four and $|2K|=2^d$, $|K|=2^{2d}$. Its decomposition as an abelian group has exactly $d$ cyclic factors of order four and none of order two. For $i=0$ the units are exactly the complement of $J$.
+Put $K=I_i/I_{i+2}$ and $J=I_{i+1}/I_{i+2}$. Since $2\in\mathfrak m$, $2K\subseteq J$ and $2J=0$. Multiplication by the central scalar $2\cdot1_L$ is $L$-linear, so its image $2K$ is a submodule of the simple $L$-module $J$. Hence $2K=0$ or $2K=J$. In the first case choose binary coordinates respecting the subspace $J$. In the second, $K$ has exponent four and $|2K|=2^d$, $|K|=2^{2d}$. Its decomposition as an abelian group has exactly $d$ cyclic factors of order four and none of order two. For $i=0$ the units are exactly the complement of $J$.
 \end{proof}
 
 \paragraph{Two immediate subcases.}
-For a product of fields, begin with the unique factor of order three if present. Lemma~\ref{easy}(1) supplies the initial chain and a table at every needed height for each remaining factor; Lemma~\ref{lift}(1) assembles the product. For a ring of odd order, all residue fields have odd order, so this initial unit set has even cardinality. Every radical factor is an additive vector space of odd characteristic. Refine it into prime-order layers and use Lemmas~\ref{easy}(2) and \ref{lift}(2); the cardinality identity above keeps every lift at even height. These deductions are included in this proof. The cited earlier published constructions establish the modular subcases, beginning with Preece's odd prime-power case and culminating in \cite{mod}; no priority assertion is made for the two general reductions here.
+For a nonempty product of finite fields with no factor of order two and at most one factor of order three, begin with that order-three factor if present. Lemma~\ref{easy}(1) supplies the initial chain and a table at every needed height for each remaining factor; Lemma~\ref{lift}(1) assembles the product. For a nonzero finite commutative ring of odd order with at most one maximal ideal of index three, all residue fields have odd order, so the order-two obstruction is absent and this initial unit set has even cardinality. Every radical factor is an additive vector space of odd characteristic. Refine it into prime-order layers and use Lemmas~\ref{easy}(2) and \ref{lift}(2); the cardinality identity above keeps every lift at even height. Thus both subcases retain the residue restrictions of Theorem~\ref{ring}; in particular they do not include $\mathbb F_3\times\mathbb F_3$. These deductions are included in this proof. The cited earlier published constructions establish the modular subcases, beginning with Preece's odd prime-power case and culminating in \cite{mod}; no priority assertion is made for the two general reductions here.
 
 \begin{proof}[Proof of sufficiency in Theorem~\ref{ring}]
 Start with the following plan for all local factors. In factors with $q=4$ or $8$, pair the radical layers. If $\ell$ is odd, reserve the first radical layer and pair the remaining ones. Pair as many reserved layers from different local factors as possible. Each such pair can be lifted simultaneously from the two residue factors. Its kernel is $E_{d+d'}$ with $d,d'\in\{2,3\}$. There is at most one unpaired reserved layer in the entire ring.
@@ -160,7 +160,7 @@ One cannot simply replace $p$ by 2 in the alternating-sign construction. Even th
 
 
 \section{Nilpotent extensions of products of fields}
-The proof has a larger scope than the commutative statement.
+The proof has a larger scope than the commutative statement. For a finite ring, its Jacobson radical $I$ is nilpotent. Indeed choose $n\ge1$ with $I^n=I^{n+1}$ and regard $M=I^n$ as a finite left $R$-module. If $M\ne0$, it has a simple quotient $T$. The Jacobson radical annihilates every simple left module, so $IT=0$, whereas $IM=M$ implies $IT=T$, a contradiction. Taking $J=I$ therefore covers every finite ring whose semisimple quotient is a nonempty product of fields.
 \begin{theorem}\label{assoc}
 Let $R$ be a finite associative ring with identity. Suppose $J$ is a nilpotent two-sided ideal and $R/J\simeq\prod_{i=1}^t k_i$ is a nonempty product of finite fields. Then $R^\times$ has a daisy chain if and only if no $k_i$ has order two and at most one has order three.
 \end{theorem}
@@ -171,7 +171,7 @@ Units are exactly the inverse image of the units modulo $J$. Indeed a lift of an
 
 Lift the coordinate idempotents of the product to pairwise orthogonal idempotents $e_i$ with sum one. For clarity, if $x$ is idempotent modulo $J$, replace $x$ by $3x^2-2x^3$. Its new idempotence error is divisible as an integer polynomial by $(x^2-x)^2$. Iteration gives an idempotent and preserves the image. After lifting the first one, work in $(1-e_1)R(1-e_1)$, which surjects onto the remaining factors with nilpotent kernel. Continue, taking the final complementary idempotent. No centrality of the lifts is needed.
 
-Additively $R=\bigoplus_i e_iR$. Put $L_i=e_iRe_i$ and $M_i=e_iR$. The ring $L_i$ has nilpotent ideal $e_iJe_i$ with quotient $k_i$. The left $L_i$-module $M_i$ surjects onto $k_i$ with kernel $e_iJ$. A tuple represents a unit exactly when each coordinate lies outside that kernel. Choose a composition series of $M_i$ beginning with $M_i\supset e_iJ$. Every simple quotient is a one-dimensional $k_i$-space, since the nilpotent ideal must annihilate a simple module (otherwise its successive powers act surjectively). The proof of Lemma~\ref{two} applies verbatim to two successive layers, using the central scalar $2e_i$ in place of $2$. Its initial subset is the complement of the second layer in the two-layer additive quotient. The entire pairing and lifting argument of Section 4 now applies to these modules. At each intermediate additive quotient retain the subset $S_H$ defined there, the full inverse image of $\prod_i k_i^\times$. Its size is multiplied by the additive kernel size at every step. All maps used after the decomposition are additive; no ring structure on these intermediate quotients is required.
+Additively $R=\bigoplus_i e_iR$. Put $L_i=e_iRe_i$ and $M_i=e_iR$. The ring $L_i$ has nilpotent ideal $e_iJe_i$ with quotient $k_i$. The left $L_i$-module $M_i$ surjects onto $k_i$ with kernel $e_iJ$. A tuple represents a unit exactly when each coordinate lies outside that kernel. Choose a composition series of $M_i$ beginning with $M_i\supset e_iJ$. Every simple quotient is a one-dimensional $k_i$-space, since the nilpotent ideal must annihilate a simple module (otherwise its successive powers act surjectively). When $|k_i|=2^d$, multiplication by $2e_i$ on two successive layers is $L_i$-linear because $2e_i$ is central in the corner ring $L_i$. Its image inside the simple bottom layer is therefore zero or that whole layer, exactly as in Lemma~\ref{two}. The remaining additive-group argument of that lemma is unchanged, and its initial subset is the complement of the second layer in the two-layer additive quotient. The entire pairing and lifting argument of Section 4 now applies to these modules. At each intermediate additive quotient retain the subset $S_H$ defined there, the full inverse image of $\prod_i k_i^\times$. Its size is multiplied by the additive kernel size at every step. All maps used after the decomposition are additive; no ring structure on these intermediate quotients is required.
 \end{proof}
 
 For example, upper triangular matrices over $\mathbb F_4$ of any positive size satisfy the criterion, by quotienting out the strictly upper triangular ideal. The hypothesis on the quotient matters. In $M_2(\mathbb F_2)$, if two units $x,y$ have invertible difference, $x^{-1}y$ acts on the three nonzero vectors without a fixed point. It is a three-cycle. Hence every admissible step preserves permutation parity, whereas $\operatorname{GL}_2(\mathbb F_2)$ realizes both parities.
@@ -180,7 +180,6 @@ For example, upper triangular matrices over $\mathbb F_4$ of any positive size s
 The attached \texttt{Lift.lean} proves the two constructions of Lemma~\ref{lift} for tables supplied as equivalences with the indicated edge identities. It handles arbitrary surjective additive maps and both kinds of wrap. The fourteen finite checks in \texttt{DaisyTables.lean} use permutations of lists. The interface from those lists to the abstract table type, extension to arbitrary heights, the module decomposition and the ring classification remain written mathematics. The unchanged proof sources at \href{https://github.com/WillyNilsson/finite-ring-daisy-chains/tree/dbb20784de1ce92eceae0582146753eacd963e4b}{revision \texttt{dbb20784de1c}} received an independent \href{https://certxiv.org/api/v1/jobs/job-d93e8d3130e4}{venue replay}: \texttt{leanchecker --fresh} completed successfully on both \texttt{DaisyTables} and \texttt{Lift}.
 
 \small
-\clearpage
 \begin{thebibliography}{9}
 \bibitem{preece} D. A. Preece, \href{https://ajc.maths.uq.edu.au/pdf/41/ajc_v41_p297.pdf}{Daisy chains---a fruitful combinatorial concept}, Australas. J. Combin. 41 (2008), 297--316.
 \bibitem{sun} Z.-W. Sun, \href{https://arxiv.org/abs/1309.1679v9}{Some new problems in additive combinatorics}, arXiv:1309.1679v9, p.~3, Theorem 1.4 and Remark 1.4.

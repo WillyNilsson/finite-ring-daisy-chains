@@ -9,19 +9,20 @@
   ],
   "exit_code": 0,
   "pages": 7,
-  "bytes": 93500,
-  "source_tex_sha256": "72292a4b47f00d8d961188f733f5dc8ff82a079adef0730367c87fd87bdfa4f7",
-  "source_pdf_sha256": "8e2a9fc9932fa3dd287c0804237a6f18ee25fd04725c80dcc40c221b76af55c1",
-  "build_log_sha256": "13b71d6e38f0245929d7c5231c626b9b015d27b293918bc0de8d4c3d99895ce7",
+  "bytes": 95284,
+  "source_tex_sha256": "eaff3c2f254180b356d07a728ce8fcb497615b377eb92764ba2c472f7d6ddd0a",
+  "source_pdf_sha256": "a13f9c4335e793990c77feedbed29e09e9dcd2ec6fda95b921f37e5a4e19e0fd",
+  "references_bib_sha256": "5a3a69c062d88171440b42acb7be325e62353a7ca16b83b6e904acd4ebc022eb",
+  "build_log_sha256": "468f9611d15feab878b9d614b7a9050b67e5ea551878c836cb1602611d7f6f55",
   "overfull_boxes": 0,
   "underfull_box_note": "One underfull hbox, badness 1810, source lines 118\u2013119; no clipping observed.",
   "visual_review_pages": [
     1,
-    3,
+    2,
     4,
     5,
     6,
     7
   ],
-  "visual_review": "Read rendered pages containing the revised attribution, invariant, subcases, associative proof, formal boundary, references and appendix. Equations and witness rows fit; references are kept together on page 6."
+  "visual_review": "Read rendered pages containing the title/version, nonempty table hypotheses, characteristic-two submodule dichotomy, restricted easy subcases, finite radical nilpotence argument, corner-module proof, formal boundary, references and appendix. The final reference block and formal-boundary paragraph share page 6; appendix rows fit on page 7."
 }

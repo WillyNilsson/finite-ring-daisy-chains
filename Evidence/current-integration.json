@@ -1,9 +1,11 @@
 {
-  "manuscript_version": "1.2",
-  "base_public_commit": "dbb20784de1ce92eceae0582146753eacd963e4b",
-  "base_article": "https://certxiv.org/abs/certxiv:2612.00069v1",
+  "manuscript_version": "1.3",
+  "base_public_commit": "92d653ffbbdd3b1ca836cdae3fad3f670c845de4",
+  "base_public_tree": "511b9c19bd99c70ceff43799065793bdb6ce279c",
+  "base_article": "https://certxiv.org/abs/certxiv:2612.00069v2",
+  "public_review_id": "rev-2339bd481d1c",
   "public_repository": "https://github.com/WillyNilsson/finite-ring-daisy-chains",
-  "proof_inputs_byte_identical": 16,
+  "proof_inputs_byte_identical": 20,
   "lean_files_byte_identical": [
     "DaisyTables.lean",
     "Lift.lean",
@@ -11,20 +13,24 @@
     "TablesProof/DaisyTables.lean"
   ],
   "lean_replayed_for_this_editorial_revision": false,
+  "finite_tests_replayed_for_this_editorial_revision": false,
   "retained_venue_fresh_job": "job-d93e8d3130e4",
+  "retained_venue_fresh_commit": "dbb20784de1ce92eceae0582146753eacd963e4b",
   "retained_venue_fresh_modules": [
     "DaisyTables",
     "Lift"
   ],
-  "finite_exit_code": 0,
-  "source_tex_sha256": "72292a4b47f00d8d961188f733f5dc8ff82a079adef0730367c87fd87bdfa4f7",
-  "source_pdf_sha256": "8e2a9fc9932fa3dd287c0804237a6f18ee25fd04725c80dcc40c221b76af55c1",
-  "formal_scope": "Fourteen explicit finite witnesses, four lifting helper theorems, and two proof-bearing constructor definitions. The general classification and list-to-Rows interface remain written.",
+  "retained_finite_run": "Evidence/current-finite-replay.json records the unchanged manuscript-1.2 checker run; no new run is asserted.",
+  "source_tex_sha256": "eaff3c2f254180b356d07a728ce8fcb497615b377eb92764ba2c472f7d6ddd0a",
+  "source_pdf_sha256": "a13f9c4335e793990c77feedbed29e09e9dcd2ec6fda95b921f37e5a4e19e0fd",
+  "references_bib_sha256": "5a3a69c062d88171440b42acb7be325e62353a7ca16b83b6e904acd4ebc022eb",
+  "formal_scope": "Fourteen explicit finite witness theorems, four lifting helper theorems, and two proof-bearing constructor definitions. The general classification and list-to-Rows interface remain written.",
   "changes": [
-    "Primary-source locators",
-    "Field-product and odd-order subcase explanations",
-    "Jacobson-radical identification",
-    "Intermediate additive quotient invariant",
-    "Complete declaration inventory and current public replay evidence"
+    "Finite Jacobson-radical nilpotence argument connects the title and associative theorem",
+    "Residue restrictions explicit in both easy subcases",
+    "Tables explicitly finite, nonempty and of positive height",
+    "Central-scalar image is a submodule of the simple bottom layer, including the characteristic-two corner argument",
+    "Concise current version and complete declaration inventory",
+    "Matching five-entry BibTeX file and public review response"
   ]
 }
